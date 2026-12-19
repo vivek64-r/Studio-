@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><style>
+  /* Analytics ke sabhi Cards ko Photo jaisa floating look dene ke liye */
+  .card {
+    background-color: var(--bg) !important; /* Background page jaisa (saaf) */
+    border: 1px solid rgba(128, 128, 128, 0.15) !important; /* Halka sa border */
+    border-radius: 16px !important; /* Kinare gol */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07) !important; /* Halki si shadow */
+  }
+
+  /* Box ki chaudai (Slider) */
+  .slides .slide {
+    flex-basis: 95% !important; 
+  }
+
+  /* Graph ko adjust karna */
+  .chart {
+    width: 100% !important;
+    height: 130px !important;
+    margin-top: 15px;
+    display: block;
+  }
+
+  /* Graph ke text aur lines */
+  .chart text {
+    font-size: 12px !important; 
+    font-weight: 500;
+    fill: var(--muted) !important;
+  }
+
+  .chart polyline {
+    stroke-width: 2 !important;
+  }
+/* Sirf grid lines aur text ke liye, curve line ke liye nahi */
+.chart path:not([d*="C"]) {
+  stroke: rgba(128, 128, 128, 0.2) !important;
+  stroke-width: 1;
+}
+
+/* Hamari nayi edit wali line ke liye */
+.chart path[d*="C"] {
+  stroke: #00A2E8 !important; /* Sky Blue color */
+  stroke-width: 2.5 !important; /* Mota size */
+}
+</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Analytics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Header (Jaisa aapke paas tha) -->
+    <header><strong class="logo"><img src="logo.png" alt="" width="40" height="40">Studio</strong><span class="top">
+      <a href="javascript:void(0);" onclick="
+  var isOn = document.designMode === 'on';
+  document.designMode = isOn ? 'off' : 'on';
+  this.style.color = document.designMode === 'on' ? '#e62117' : 'inherit';
+" aria-label="Edit Mode" style="color:inherit;display:flex;cursor:pointer">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>
+</a>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 0 1 4 0c3 1 4 3.500 4 6v4l2 3H4l2-3v-4c0-2.500 1-5 4-6M10 21h4"/><circle cx="18" cy="5" r="3.500" fill="#e33" stroke="none"/></svg>
+      <a href="channel.html" style="display:flex; align-items:center;"><img src="ai.png" alt="AI" width="26" height="26" style="cursor:pointer;"></a>
+      <span class="av"></span></span></header>
+      
+    <div class="subtabs">
+      <button data-t="Overview" class="on">Overview</button>
+      <button data-t="Content">Content</button>
+      <button data-t="Audience">Audience</button>
+      <button data-t="Revenue">Revenue</button>
+      <button data-t="Trends">Trends</button>
+    </div>
+
+   <section id="Overview">
+  <div class="slides">
+    <!-- Card 1: Views -->
+    <div class="card slide">
+      <small>Views</small>
+      <b id="ov-views" style="font-size: 26px;">0 <i class="g">↑</i></b>
+      <span class="note">18.5m more than usual</span>
+      <svg class="chart" viewBox="0 0 270 108">
+        <path d="M28 10.0H268" stroke="var(--line)"/><text x="0" y="13.0">8</text>
+        <path d="M28 36.0H268" stroke="var(--line)"/><text x="0" y="39.0">4</text>
+        <path d="M28 62.0H268" stroke="var(--line)"/><text x="0" y="65.0">0</text>
+        <path d="M28 88.0H268" stroke="var(--line)"/><text x="0" y="91.0">-4</text>
+        <polyline points="28.0,62.0 36.8,62.0 45.6,23.0 54.4,23.0 63.2,55.5 72.0,36.0 80.8,16.5 89.6,29.5 98.4,75.0 107.2,42.5 116.0,42.5 124.8,62.0 133.6,36.0 142.4,29.5 151.2,36.0 160.0,36.0 168.8,23.0 177.6,42.5 186.4,23.0 195.2,68.5 204.0,62.0 212.8,49.0 221.6,55.5 230.4,42.5 239.2,29.5 248.0,29.5 256.8,42.5 265.6,55.5" fill="none" stroke="#2b9fd9" stroke-width="1.8"/>
+        <text x="28" y="104">28 Apr</text><text x="268" y="104" text-anchor="end">25 May</text>
+      </svg>
+    </div>
+    
+    <!-- Card 2: Watch time -->
+    <div class="card slide">
+      <small>Watch time (hours)</small><b>120 <i class="g">↑</i></b><span class="note">8 more than usual</span>
+      <svg class="chart" viewBox="0 0 270 108">
+        <path d="M28 10.0H268" stroke="var(--line)"/><text x="0" y="13.0">8</text>
+        <path d="M28 36.0H268" stroke="var(--line)"/><text x="0" y="39.0">4</text>
+        <path d="M28 62.0H268" stroke="var(--line)"/><text x="0" y="65.0">0</text>
+        <path d="M28 88.0H268" stroke="var(--line)"/><text x="0" y="91.0">-4</text>
+        <polyline points="28.0,62.0 36.8,62.0 45.6,23.0 54.4,23.0 63.2,55.5 72.0,36.0 80.8,16.5 89.6,29.5 98.4,75.0 107.2,42.5 116.0,42.5 124.8,62.0 133.6,36.0 142.4,29.5 151.2,36.0 160.0,36.0 168.8,23.0 177.6,42.5 186.4,23.0 195.2,68.5 204.0,62.0 212.8,49.0 221.6,55.5 230.4,42.5 239.2,29.5 248.0,29.5 256.8,42.5 265.6,55.5" fill="none" stroke="#2b9fd9" stroke-width="1.8"/>
+        <text x="28" y="104">28 Apr</text><text x="268" y="104" text-anchor="end">25 May</text>
+      </svg>
+    </div>
+
+    <!-- Card 3: Subscribers -->
+    <div class="card slide">
+      <small>Subscribers</small><b id="ov-subs">+0 <i class="g">↑</i></b><span class="note">5 more than usual</span>
+      <svg class="chart" viewBox="0 0 270 108">
+        <path d="M28 10.0H268" stroke="var(--line)"/><text x="0" y="13.0">8</text>
+        <path d="M28 36.0H268" stroke="var(--line)"/><text x="0" y="39.0">4</text>
+        <path d="M28 62.0H268" stroke="var(--line)"/><text x="0" y="65.0">0</text>
+        <path d="M28 88.0H268" stroke="var(--line)"/><text x="0" y="91.0">-4</text>
+        <polyline points="28.0,62.0 36.8,62.0 45.6,23.0 54.4,23.0 63.2,55.5 72.0,36.0 80.8,16.5 89.6,29.5 98.4,75.0 107.2,42.5 116.0,42.5 124.8,62.0 133.6,36.0 142.4,29.5 151.2,36.0 160.0,36.0 168.8,23.0 177.6,42.5 186.4,23.0 195.2,68.5 204.0,62.0 212.8,49.0 221.6,55.5 230.4,42.5 239.2,29.5 248.0,29.5 256.8,42.5 265.6,55.5" fill="none" stroke="#2b9fd9" stroke-width="1.8"/>
+        <text x="28" y="104">28 Apr</text><text x="268" y="104" text-anchor="end">25 May</text>
+      </svg>
+    </div>
+
+    <!-- Card 4: Estimated revenue -->
+    <div class="card slide">
+      <small>Estimated revenue</small><b id="ov-rev">$0.00 <i class="g">↑</i></b><span class="note">Sample value</span>
+      <svg class="chart" viewBox="0 0 270 108">
+        <path d="M28 10.0H268" stroke="var(--line)"/><text x="0" y="13.0">8</text>
+        <path d="M28 36.0H268" stroke="var(--line)"/><text x="0" y="39.0">4</text>
+        <path d="M28 62.0H268" stroke="var(--line)"/><text x="0" y="65.0">0</text>
+        <path d="M28 88.0H268" stroke="var(--line)"/><text x="0" y="91.0">-4</text>
+        <polyline points="28.0,62.0 36.8,62.0 45.6,23.0 54.4,23.0 63.2,55.5 72.0,36.0 80.8,16.5 89.6,29.5 98.4,75.0 107.2,42.5 116.0,42.5 124.8,62.0 133.6,36.0 142.4,29.5 151.2,36.0 160.0,36.0 168.8,23.0 177.6,42.5 186.4,23.0 195.2,68.5 204.0,62.0 212.8,49.0 221.6,55.5 230.4,42.5 239.2,29.5 248.0,29.5 256.8,42.5 265.6,55.5" fill="none" stroke="#2b9fd9" stroke-width="1.8"/>
+        <text x="28" y="104">28 Apr</text><text x="268" y="104" text-anchor="end">25 May</text>
+      </svg>
+    </div>
+  </div>
+  
+  <div class="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="card recap">Your weekly recap is here<svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="#9b6ad6" stroke-width="2.5"><rect x="4" y="7" width="24" height="21" rx="3"/><path d="M4 13h24M10 3v7M22 3v7M11 21l4 3 7-7"/></svg></div>
+  
+  <!-- Top content (Photo jaisa) -->
+  <div class="card gap">
+    <h2>Top content</h2>
+    <small>Views · Last 28 days</small>
+    <div id="topContentList"></div>
+  </div>
+</section>
+
+    <section id="Content" hidden><div class="card"><h2>Top content</h2><div id="contentList"></div></div></section>
+    <!-- Audience Section (Photo Jaisa) -->
+<section id="Audience" hidden>
+  
+  <!-- Monthly Audience Card -->
+  <div class="card slide" style="border-radius: 12px; padding: 20px; margin-bottom: 16px; overflow: visible;">
+    <small style="font-weight: 600; font-size: 14px; color: var(--muted);">Monthly audience</small>
+    <b id="aud-monthly" style="font-size: 28px; display: block; margin: 8px 0 16px 0;">0</b>
+    
+    <svg class="chart" viewBox="0 0 270 110" style="width: 100%; height: 120px;">
+      <!-- Grid Lines -->
+      <path d="M28 10.0H268" stroke="var(--line)"/><text x="0" y="13.0">30.0K</text>
+      <path d="M28 36.0H268" stroke="var(--line)"/><text x="0" y="39.0">20.0K</text>
+      <path d="M28 62.0H268" stroke="var(--line)"/><text x="0" y="65.0">10.0K</text>
+      <path d="M28 88.0H268" stroke="var(--line)"/><text x="0" y="91.0">0</text>
+      
+      <!-- Purple Line Graph -->
+      <polyline points="28.0,38.0 70.0,30.0 100.0,42.0 130.0,40.0 160.0,55.0 190.0,70.0 230.0,80.0 268.0,86.0" fill="none" stroke="#9b6ad6" stroke-width="2.5"/>
+      
+      <!-- X-axis dates -->
+      <text x="28" y="105">3 Nov</text><text x="268" y="105" text-anchor="end">30 Nov</text>
+    </svg>
+  </div>
+
+  <!-- Dots for slider (optional) -->
+  <div class="dots" style="margin-bottom: 24px;"><i class="on"></i><i></i></div>
+
+  <!-- Audience by watch behaviour Card -->
+  <div class="card" style="border-radius: 12px; padding: 20px; margin-bottom: 16px;">
+    <h2 style="font-size: 18px; margin-bottom: 4px; font-weight: 600;">Audience by watch behaviour</h2>
+    <small style="font-size: 13px; color: var(--muted); margin-bottom: 20px; display: block;">Monthly audience · 30 Nov 2026</small>
+    
+    <!-- Progress Bar -->
+    <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 24px;">
+      <div style="width: 71.0%; background: #3b0764;"></div>
+      <div style="width: 28.8%; background: #7e22ce;"></div>
+      <div style="width: 0.2%; background: #c084fc;"></div>
+    </div>
+
+    <!-- Legends -->
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; font-size: 14px;">
+        <span style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: #3b0764;"></span> New viewers
+        </span>
+        <span style="font-weight: 500;">71.0%</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px;">
+        <span style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: #7e22ce;"></span> Casual viewers
+        </span>
+        <span style="font-weight: 500;">28.8%</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 14px;">
+        <span style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 10px; height: 10px; border-radius: 50%; background: #c084fc;"></span> Regular viewers
+        </span>
+        <span style="font-weight: 500;">0.2%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular with new viewers Card -->
+  <div class="card" style="border-radius: 12px; padding: 20px;">
+    <h2 style="font-size: 18px; margin-bottom: 4px; font-weight: 600;">Popular with new viewers</h2>
+    <small style="font-size: 13px; color: var(--muted);">Views · Last 28 days</small>
+    <div id="audienceVideos" style="margin-top: 16px;"></div>
+  </div>
+
+</section>
+       <section id="Revenue" hidden>
+<!-- Top Filter Buttons (Chips) -->
+<div class="chips" style="margin-bottom: 16px; overflow-x: auto; white-space: nowrap; display: flex; gap: 8px; -webkit-overflow-scrolling: touch;">
+  <button class="on" style="background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 14px;">All</button>
+  <button style="background: var(--card); padding: 8px 16px; border-radius: 8px; font-weight: 500; font-size: 14px;">Watch page ads</button>
+  <button style="background: var(--card); padding: 8px 16px; border-radius: 8px; font-weight: 500; font-size: 14px;">Shorts Feed ads</button>
+  <button style="background: var(--card); padding: 8px 16px; border-radius: 8px; font-weight: 500; font-size: 14px;">Supers</button>
+</div>
+  <!-- Estimated Revenue Card -->
+  <div class="card slide" style="border-radius: 12px; margin-bottom: 16px; padding: 20px;">
+    <small style="font-weight: 600; font-size: 14px;">Estimated revenue</small>
+    <b style="font-size: 28px; display: block; margin: 8px 0;">$23.5K <i class="g">↑</i></b>
+    <span class="note" style="color: #2ba640; font-size: 13px; margin-bottom: 10px; display: block;">$4.8K more than usual</span>
+    <svg class="chart" viewBox="0 0 270 110" style="width: 100%; height: 140px;">
+      <!-- Y-axis labels -->
+      <path d="M28 10.0H268" stroke="var(--line)"/><text x="0" y="13.0">$1K</text>
+      <path d="M28 36.0H268" stroke="var(--line)"/><text x="0" y="39.0">$720</text>
+      <path d="M28 62.0H268" stroke="var(--line)"/><text x="0" y="65.0">$360</text>
+      <path d="M28 88.0H268" stroke="var(--line)"/><text x="0" y="91.0">$0</text>
+      <!-- Graph Line -->
+      <polyline points="28.0,62.0 36.8,62.0 45.6,23.0 54.4,23.0 63.2,55.5 72.0,36.0 80.8,16.5 89.6,29.5 98.4,75.0 107.2,42.5 116.0,42.5 124.8,62.0 133.6,36.0 142.4,29.5 151.2,36.0 160.0,36.0 168.8,23.0 177.6,42.5 186.4,23.0 195.2,68.5 204.0,62.0 212.8,49.0 221.6,55.5 230.4,42.5 239.2,29.5 248.0,29.5 256.8,42.5 265.6,55.5" fill="none" stroke="#2b9fd9" stroke-width="2.5"/>
+      <!-- X-axis labels -->
+      <text x="28" y="105">13 May</text><text x="268" y="105" text-anchor="end">9 Jun</text>
+    </svg>
+  </div>
+
+  <!-- How much you're earning (Bars) -->
+  <div class="card gap" style="border-radius: 12px; padding: 20px;">
+    <h2 style="font-size: 18px; margin-bottom: 4px;">How much you're earning</h2>
+    <small style="font-size: 13px;">Estimated · Last 6 months</small>
+    
+    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 18px;">
+      <!-- June -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span style="font-weight: 500;">June (ongoing)</span><span style="font-weight: 600;">$6,779.78</span>
+        </div>
+        <div class="bar" style="height: 6px; background: var(--line); border-radius: 4px; overflow: hidden;"><div style="width: 26%; height: 100%; background: #2ba640;"></div></div>
+      </div>
+      
+      <!-- May -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span style="font-weight: 500;">May</span><span style="font-weight: 600;">$26,167.38</span>
+        </div>
+        <div class="bar" style="height: 6px; background: var(--line); border-radius: 4px; overflow: hidden;"><div style="width: 100%; height: 100%; background: #2ba640;"></div></div>
+      </div>
+
+      <!-- April -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span style="font-weight: 500;">April</span><span style="font-weight: 600;">$19,866.74</span>
+        </div>
+        <div class="bar" style="height: 6px; background: var(--line); border-radius: 4px; overflow: hidden;"><div style="width: 76%; height: 100%; background: #2ba640;"></div></div>
+      </div>
+
+      <!-- March -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span style="font-weight: 500;">March</span><span style="font-weight: 600;">$20,317.74</span>
+        </div>
+        <div class="bar" style="height: 6px; background: var(--line); border-radius: 4px; overflow: hidden;"><div style="width: 78%; height: 100%; background: #2ba640;"></div></div>
+      </div>
+
+      <!-- February -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span style="font-weight: 500;">February</span><span style="font-weight: 600;">$17,274.84</span>
+        </div>
+        <div class="bar" style="height: 6px; background: var(--line); border-radius: 4px; overflow: hidden;"><div style="width: 66%; height: 100%; background: #2ba640;"></div></div>
+      </div>
+
+      <!-- January -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span style="font-weight: 500;">January</span><span style="font-weight: 600;">$18,491.96</span>
+        </div>
+        <div class="bar" style="height: 6px; background: var(--line); border-radius: 4px; overflow: hidden;"><div style="width: 70%; height: 100%; background: #2ba640;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+       <section id="Trends" hidden><div class="card">Trends</div></section>
+  </main>
+
+  <!-- Bottom Navigation (Dashboard icon fixed like photo) -->
+  <nav>
+  <a href="index.html">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Bada Box Upar-Baayein -->
+      <rect x="3" y="3" width="8" height="10" rx="1.5" />
+      <!-- Chhota Box Upar-Daayein -->
+      <rect x="14" y="3" width="7" height="6" rx="1.5" />
+      <!-- Chhota Box Niche-Baayein -->
+      <rect x="3" y="16" width="7" height="5" rx="1.5" />
+      <!-- Bada Box Niche-Daayein -->
+      <rect x="14" y="12" width="7" height="9" rx="1.5" />
+    </g>
+  </svg>
+  <span>Dashboard</span>
+</a>
+    <a href="content.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/><path d="M12 7l5 3-5 3z" fill="currentColor"/></g></svg>
+      <span>Content</span>
+    </a>
+    <a href="analytics.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3" fill="currentColor"/><path d="M7 11v6M12 7v10M17 14v3" stroke-width="2.5" style="stroke:var(--bg)"/></svg>
+      <span>Analytics</span>
+    </a>
+    <a href="community.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M7 19v-1a5 5 0 0 1 10 0v1z"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M1 18v-1a3.500 3.500 0 0 1 4.500-3.300M23 18v-1a3.500 3.500 0 0 0-4.500-3.300"/></g></svg>
+      <span>Community</span>
+    </a>
+    <a href="earn.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 8.500c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .9-3 2.300 0 3.200 6 1.800 6 5.200 0 1.500-1.300 2.500-3 2.500-1.500 0-2.700-.7-3.100-1.800M12 5v2M12 17v2"/></g></svg>
+      <span>Earn</span>
+    </a>
+  </nav>
+
+<script src="data.js"></script>
+<script>
+  // Naya Status Toggle Function (Dashboard Jaisa)
+  function makeStatusToggle(initialState = "check") {
+    const icon = document.createElement("button");
+    icon.type = "button";
+    icon.className = "status-toggle";
+    icon.dataset.state = initialState;
+    icon.setAttribute("aria-label", "Change status indicator");
+    icon.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;min-width:16px;min-height:16px;margin-left:6px;border:0;border-radius:50%;cursor:pointer;padding:0;vertical-align:middle;";
+    
+    const states = ["up", "check", "down"];
+    
+    const getSvg = (state) => {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("width", "12");
+      svg.setAttribute("height", "12");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "4");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+
+      if (state === "up") {
+        svg.innerHTML = '<path d="M12 19V5M5 12l7-7 7 7"/>';
+      } else if (state === "check") {
+        svg.innerHTML = '<path d="M20 6L9 17l-5-5"/>';
+      } else {
+        svg.innerHTML = '<path d="M12 5v14M19 12l-7 7-7-7"/>';
+      }
+      return svg;
+    };
+
+    const paint = () => {
+      const state = icon.dataset.state;
+      icon.replaceChildren(getSvg(state));
+      
+      if (state === "up") {
+        icon.style.background = "#107516"; 
+        icon.style.color = "#ffffff"; 
+        icon.style.border = "0";
+      } else if (state === "check") {
+        icon.style.background = "transparent"; 
+        icon.style.color = "#107516"; 
+        icon.style.border = "2px solid #107516"; 
+      } else {
+        icon.style.background = "#777777"; 
+        icon.style.color = "#ffffff"; 
+        icon.style.border = "0";
+      }
+    };
+    
+    const cycle = () => {
+      const current = states.indexOf(icon.dataset.state);
+      icon.dataset.state = states[(current + 1) % states.length];
+      paint();
+    };
+    
+    icon.addEventListener("click", cycle);
+    paint();
+    return icon;
+  }
+
+  // Tabs switch
+  for (const group of document.querySelectorAll('.subtabs, .chips')) {
+    group.onclick = e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      group.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      if (b.dataset.t) document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== b.dataset.t);
+    };
+  }
+
+  // Data Binding
+  function paintAnalytics() {
+    const data = getChannel();
+    if (!data) return;
+    
+    const videos = data.videos || [];
+    const totalViews = data.views || videos.reduce((s, v) => s + (v.views || 0), 0);
+    
+    // Audience Data
+    const audMonthly = document.getElementById('aud-monthly');
+    if (audMonthly) audMonthly.textContent = fmt(totalViews, true);
+
+    const audVideos = document.getElementById('audienceVideos');
+    if (audVideos) {
+      const topAud = rankByViews(data).slice(0, 3);
+      audVideos.innerHTML = topAud.map(v => {
+        const thumbStyle = v.thumb ? `background-image:url('${v.thumb}');background-size:cover;background-position:center;` : '';
+        return `
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <span class="thumb" style="width:70px;height:40px;border-radius:4px;${thumbStyle};flex-shrink:0;"></span>
+            <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;">${v.title || "Untitled"}</span>
+            <strong style="font-weight:normal;font-size:14px;color:var(--muted)">${fmt(v.views, true)}</strong>
+          </div>
+        `;
+      }).join("");
+    }
+    
+    // Top Right Profile Photo Load
+    const topAvatar = document.querySelector(".top .av");
+    if (topAvatar && data.thumb) {
+      topAvatar.style.backgroundImage = `url("${data.thumb}")`;
+      topAvatar.style.backgroundSize = "cover";
+      topAvatar.style.backgroundPosition = "center";
+    }
+
+    // Overview Cards ki Values update karna aur Icons lagana
+    document.getElementById('ov-views').firstChild.textContent = fmt(totalViews, true) + " ";
+    document.getElementById('ov-subs').firstChild.textContent = (data.hidden ? "Hidden" : "+" + fmt(data.subs, true)) + " ";
+    document.getElementById('ov-rev').firstChild.textContent = "$" + ((totalViews / 400).toFixed(2)) + " ";
+
+    // Saare <i> tags ko naye Status Icons se replace karna
+    document.querySelectorAll('#Overview .slides b i, #Revenue .slide b i').forEach((el, index) => {
+      // Pehla icon (Views) "up" hoga, baaki "check" honge (photo jaisa)
+      const state = (index % 4 === 0) ? "up" : "check"; 
+      const toggle = makeStatusToggle(state);
+      el.replaceWith(toggle);
+    });
+
+    // Top Content (Photo jaisa list)
+    const topBox = document.getElementById('topContentList');
+    const list = rankByViews(data).slice(0, 10);
+    
+    topBox.innerHTML = list.map(v => {
+      const isShort = v.secs <= 180;
+      const thumbStyle = v.thumb ? `background-image:url('${v.thumb}');background-size:cover;background-position:center;` : '';
+      const radius = isShort ? '4px' : '8px';
+      const width = isShort ? '40px' : '90px';
+      const height = isShort ? '60px' : '50px';
+      const fmtViews = fmt(v.views, true); 
+      return `
+        <div class="vid" data-k="${isShort ? 's' : 'l'}" style="display:flex;align-items:center;gap:12px;margin-top:14px;">
+          <span class="thumb" style="width:${width};height:${height};border-radius:${radius};${thumbStyle};flex-shrink:0;"></span>
+          <span class="name" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;">${v.title || "Untitled"}</span>
+          <strong style="font-weight:normal;font-size:14px;color:var(--muted)">${fmtViews}</strong>
+        </div>
+      `;
+    }).join("");
+    
+    // Top Content for Content Tab
+    const contentBox = document.getElementById('contentList');
+    contentBox.innerHTML = list.slice(0, 5).map(v => `
+        <div class="vid" style="display:flex;align-items:center;gap:12px;margin-top:14px;">
+          <span class="thumb" style="width:60px;height:34px;border-radius:4px;${v.thumb ? `background-image:url('${v.thumb}');background-size:cover;` : ''};flex-shrink:0;"></span>
+          <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${v.title || "Untitled"}</span>
+          <strong>${fmt(v.views, true)}</strong>
+        </div>
+    `).join("");
+  }
+
+  paintAnalytics();
+  window.addEventListener("channelupdated", paintAnalytics);
+
+  // Slider Dots
+  const sl = document.querySelector('#Overview .slides'), dots = document.querySelectorAll('.dots i');
+  const mark = () => {
+    if (!sl) return;
+    const mid = sl.getBoundingClientRect().left + sl.clientWidth / 2;
+    const d = [...sl.children].map(c => Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - mid));
+    dots.forEach((x, i) => x.classList.toggle('on', d[i] === Math.min(...d)));
+  };
+  if (sl) {
+    sl.scrollLeft = sl.children[2].offsetLeft - sl.children[0].offsetLeft - (sl.clientWidth - sl.children[2].offsetWidth) / 2;
+    sl.onscroll = mark; mark();
+  }
+// --- GRAPH LINE EDITOR (Smooth Curve with 8 Dots) ---
+function makeGraphEditable() {
+  document.querySelectorAll('.chart').forEach((svg, index) => {
+    if (svg.dataset.editable) return;
+    svg.dataset.editable = "true";
+
+    const oldLine = svg.querySelector('polyline');
+    if (!oldLine) return;
+    
+    const saveKey = "graph_data_" + index;
+
+    const newPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+newPath.setAttribute("fill", "none");
+newPath.setAttribute("stroke", "#00A2E8"); // <--- SKY BLUE COLOR
+newPath.setAttribute("stroke-width", "2.5"); // <--- MOTAI (Thickness)
+newPath.setAttribute("stroke-linecap", "round");
+newPath.setAttribute("stroke-linejoin", "round");
+newPath.style.display = "none"; 
+// Ye line add karo taaki CSS usko override na kar paye
+newPath.style.stroke = "#00A2E8"; 
+svg.appendChild(newPath);
+
+    const dotsGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    dotsGroup.setAttribute("class", "edit-dots-group");
+    dotsGroup.style.display = "none";
+    svg.appendChild(dotsGroup);
+
+    const originalPoints = oldLine.getAttribute('points').trim().split(' ').map(p => p.split(',').map(Number));
+    const total = originalPoints.length;
+    const step = Math.floor(total / 7);
+    
+    let points = [
+      { x: originalPoints[0][0], y: originalPoints[0][1] },
+      { x: originalPoints[step][0], y: originalPoints[step][1] },
+      { x: originalPoints[step*2][0], y: originalPoints[step*2][1] },
+      { x: originalPoints[step*3][0], y: originalPoints[step*3][1] },
+      { x: originalPoints[step*4][0], y: originalPoints[step*4][1] },
+      { x: originalPoints[step*5][0], y: originalPoints[step*5][1] },
+      { x: originalPoints[step*6][0], y: originalPoints[step*6][1] },
+      { x: originalPoints[total-1][0], y: originalPoints[total-1][1] }
+    ];
+
+    // Check karo agar pehle se save hai
+    let hasSaved = false;
+    const savedData = localStorage.getItem(saveKey);
+    if (savedData) {
+      try {
+        points = JSON.parse(savedData);
+        hasSaved = true;
+      } catch (e) {}
+    }
+
+    const drawSmoothCurve = () => {
+      let d = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[i];
+        const p1 = points[i + 1];
+        const midX = (p0.x + p1.x) / 2;
+        d += ` C ${midX} ${p0.y}, ${midX} ${p1.y}, ${p1.x} ${p1.y}`;
+      }
+      newPath.setAttribute("d", d);
+    };
+
+    const drawDots = () => {
+      dotsGroup.innerHTML = "";
+      points.forEach((p, idx) => {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", p.x);
+        c.setAttribute("cy", p.y);
+        c.setAttribute("r", "7");
+        c.setAttribute("fill", "#fff");
+        c.setAttribute("stroke", "#2b9fd9");
+        c.setAttribute("stroke-width", "3");
+        c.style.cursor = "ns-resize"; 
+        c.style.pointerEvents = "all";
+        c.style.touchAction = "none"; 
+
+        const startDrag = (e) => {
+          if (document.designMode !== 'on') return;
+          e.preventDefault();
+          e.stopPropagation();
+          
+          const moveHandler = (moveEvent) => {
+            const clientY = moveEvent.touches ? moveEvent.touches[0].clientY : moveEvent.clientY;
+            const rect = svg.getBoundingClientRect();
+            const svgY = (clientY - rect.top) * (svg.viewBox.baseVal.height / rect.height);
+            
+            p.y = Math.max(10, Math.min(100, svgY));
+            c.setAttribute("cy", p.y);
+            
+            drawSmoothCurve(); 
+          };
+
+          const endDrag = () => {
+            document.removeEventListener('mousemove', moveHandler);
+            document.removeEventListener('mouseup', endDrag);
+            document.removeEventListener('touchmove', moveHandler);
+            document.removeEventListener('touchend', endDrag);
+          };
+
+          document.addEventListener('mousemove', moveHandler);
+          document.addEventListener('mouseup', endDrag);
+          document.addEventListener('touchmove', moveHandler, { passive: false });
+          document.addEventListener('touchend', endDrag);
+        };
+
+        c.addEventListener('mousedown', startDrag);
+        c.addEventListener('touchstart', startDrag, { passive: false });
+        
+        dotsGroup.appendChild(c);
+      });
+    };
+
+    drawSmoothCurve();
+    drawDots();
+
+    // Agar save hai toh turant nayi line dikhao
+    if (hasSaved) {
+      oldLine.style.display = "none";
+      newPath.style.display = "block";
+    }
+
+    let wasEditMode = false;
+    
+    // CSS ki tarah turant check karne ke liye function
+    const checkEditMode = () => {
+      const isEdit = document.designMode === 'on';
+      
+      if (isEdit) {
+        oldLine.style.display = "none";
+        newPath.style.display = "block";
+        dotsGroup.style.display = "block";
+        wasEditMode = true;
+      } else {
+        dotsGroup.style.display = "none";
+        
+        if (wasEditMode) {
+          localStorage.setItem(saveKey, JSON.stringify(points));
+          wasEditMode = false;
+          hasSaved = true;
+        }
+        
+        if (hasSaved) {
+          oldLine.style.display = "none";
+          newPath.style.display = "block";
+        } else {
+          oldLine.style.display = "block";
+          newPath.style.display = "none";
+        }
+      }
+    };
+
+    // Har 50ms par check karega (1 second ka flash khatam karne ke liye)
+    setInterval(checkEditMode, 50);
+  });
+}
+
+setTimeout(makeGraphEditable, 100);
+  
+  // --- 6 MONTHS BAR EDITOR (Revenue Tab) ---
+function makeBarsEditable() {
+  // Revenue section ke andar jitne bhi bars hain unko dhundho
+  const bars = document.querySelectorAll('#Revenue .bar');
+  
+  bars.forEach((bar) => {
+    if (bar.dataset.editable) return;
+    bar.dataset.editable = "true";
+    
+    // Bar ke andar jo fill (green color) hai usko pakdo
+    const fill = bar.querySelector('div');
+    if (!fill) return;
+
+    // Ek chhota dot (thumb) banaya
+    const thumb = document.createElement('div');
+    thumb.style.cssText = "position: absolute; top: 50%; right: 0; transform: translate(50%, -50%); width: 16px; height: 16px; background: #fff; border: 3px solid #2ba640; border-radius: 50%; cursor: ew-resize; display: none; z-index: 10; touch-action: none;";
+    bar.style.position = "relative";
+    bar.style.overflow = "visible"; // Taaki dot bahar nikal sake
+    bar.appendChild(thumb);
+
+    // Drag karne ka logic (Mobile + PC)
+    const startDrag = (e) => {
+      if (document.designMode !== 'on') return;
+      e.preventDefault();
+      
+      const onMove = (moveEvent) => {
+        const rect = bar.getBoundingClientRect();
+        const clientX = moveEvent.touches ? moveEvent.touches[0].clientX : moveEvent.clientX;
+        let percent = ((clientX - rect.left) / rect.width) * 100;
+        
+        // 0% se 100% ke beech rakho
+        percent = Math.max(0, Math.min(100, percent));
+        
+        fill.style.width = percent + "%";
+      };
+
+      const onEnd = () => {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onEnd);
+        document.removeEventListener('touchmove', onMove);
+        document.removeEventListener('touchend', onEnd);
+      };
+
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
+      document.addEventListener('touchmove', onMove, { passive: false });
+      document.addEventListener('touchend', onEnd);
+    };
+
+    thumb.addEventListener('mousedown', startDrag);
+    thumb.addEventListener('touchstart', startDrag, { passive: false });
+  });
+}
+
+// Check karo jab Edit Mode ON ho
+setInterval(() => {
+  const isEdit = document.designMode === 'on';
+  const bars = document.querySelectorAll('#Revenue .bar');
+  
+  if (isEdit && bars.length > 0) {
+    makeBarsEditable();
+    bars.forEach(b => {
+      const thumb = b.querySelector('div[style*="border-radius: 50%"]:last-child');
+      if (thumb) thumb.style.display = "block";
+    });
+  } else {
+    bars.forEach(b => {
+      const thumb = b.querySelector('div[style*="border-radius: 50%"]:last-child');
+      if (thumb) thumb.style.display = "none";
+    });
+  }
+}, 100);
+</script>
+</body>
+</html>

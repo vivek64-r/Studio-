@@ -1,0 +1,16 @@
+{
+  "name": "creator-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node --check server.mjs && node --check lib/yutustore.mjs && node --check public/assets/bridge.js && (command -v java >/dev/null 2>&1 && ./gradlew assembleDebug || true)",
+    "start": "node server.mjs",
+    "lint": "node --check server.mjs && node --check lib/yutustore.mjs && node --check public/assets/bridge.js && (command -v java >/dev/null 2>&1 && ./gradlew lint || true)"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "html-to-image": "^1.11.13"
+  }
+}

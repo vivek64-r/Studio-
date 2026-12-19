@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Community</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <style>
+    /* Cards ko Analytics jaisa floating look dene ke liye */
+    .card {
+      background-color: var(--bg) !important;
+      border: 1px solid rgba(128, 128, 128, 0.15) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Header -->
+    <header><strong class="logo"><img src="logo.png" alt="" width="40" height="40">Studio</strong><span class="top">
+      <a href="javascript:void(0);" onclick="
+  var isOn = document.designMode === 'on';
+  document.designMode = isOn ? 'off' : 'on';
+  this.style.color = document.designMode === 'on' ? '#e62117' : 'inherit';
+" aria-label="Edit Mode" style="color:inherit;display:flex;cursor:pointer">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10"/></svg>
+</a>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 0 1 4 0c3 1 4 3.500 4 6v4l2 3H4l2-3v-4c0-2.500 1-5 4-6M10 21h4"/><circle cx="18" cy="5" r="3.500" fill="#e33" stroke="none"/></svg>
+      
+      <!-- AI Logo -->
+      <a href="channel.html" style="display:flex; align-items:center;"><img src="ai.png" alt="AI" width="26" height="26" style="cursor:pointer;"></a>
+      
+      <!-- Channel Profile Photo (Top Right) -->
+      <span class="av" id="headerAvatar"></span>
+    </span></header>
+
+    <!-- Top Stats Cards -->
+    <div class="grid">
+      <div class="card" style="padding: 16px; margin-bottom: 0;">
+        <small style="color: var(--muted);">Comments 28D</small>
+        <b id="c-comments" style="font-size: 20px; display: block; margin-top: 4px;">0</b>
+      </div>
+      <div class="card" style="padding: 16px; margin-bottom: 0;">
+        <small style="color: var(--muted);">Monthly audience 28D</small>
+        <b id="c-subs" style="font-size: 20px; display: block; margin-top: 4px;">0</b>
+      </div>
+    </div>
+    
+    <small class="sim" style="margin-top: 10px;">SIMULATED · SAMPLE DATA</small>
+    
+    <div class="head" style="margin-top: 24px;"><h2>Comments</h2><span class="pill">View all</span></div>
+    
+    <!-- Comments Card -->
+    <div class="card" style="padding: 20px;">
+      <div class="head tight" style="margin-bottom: 16px;">
+        <p style="font-weight: 600; font-size: 15px;">I tried this for 30 days</p>
+        <span class="thumb" style="width:60px; height:34px; border-radius:4px; font-size:10px;">30 DAYS</span>
+      </div>
+      
+      <!-- Comment 1 -->
+      <div class="cm" style="margin-bottom: 20px;">
+        <span class="dot">A</span>
+        <div>
+          <small style="color: var(--muted);">@sample_user_a • 14 minutes ago</small>
+          <p style="margin: 4px 0 8px 0; font-size: 14px;">Watched this twice. The middle part finally made it click.</p>
+          <div class="acts">
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11h4v10H3zM7 11l5-8c2 0 3 1 2.500 3L14 9h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/></svg>38
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(180 12 12)"><path d="M3 11h4v10H3zM7 11l5-8c2 0 3 1 2.500 3L14 9h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/></g></svg>
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v14H8l-5 3zM7 8h10M7 11h10M7 14h6"/></svg>
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 20z"/></svg>
+          </div>
+          <a style="color: #3ea6ff; text-decoration: none; font-size: 13px; font-weight: 500; display: block; margin-top: 8px;">View all 3 replies</a>
+        </div>
+      </div>
+      
+      <!-- Comment 2 -->
+      <div class="cm">
+        <span class="dot" style="background: #e67e22;">B</span>
+        <div>
+          <small style="color: var(--muted);">@sample_user_b • 41 minutes ago</small>
+          <p style="margin: 4px 0 8px 0; font-size: 14px;">Been here since the first upload. Great progress.</p>
+          <div class="acts">
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11h4v10H3zM7 11l5-8c2 0 3 1 2.500 3L14 9h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/></svg>12
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(180 12 12)"><path d="M3 11h4v10H3zM7 11l5-8c2 0 3 1 2.500 3L14 9h5c1.500 0 2.300 1.200 2 2.500l-2 8c-.3 1-1 1.500-2 1.500H7"/></g></svg>
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v14H8l-5 3zM7 8h10M7 11h10M7 14h6"/></svg>
+            <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20C5 15 3 12 3 8.500a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1C21 12 19 15 12 20z"/></svg>
+          </div>
+          <a style="color: #3ea6ff; text-decoration: none; font-size: 13px; font-weight: 500; display: block; margin-top: 8px;">View all 1 reply</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Spotlight -->
+    <h2 class="sec" style="margin-top: 24px;">Community spotlight</h2>
+    <small style="color: var(--muted); display: block; margin-bottom: 12px;">Weekly highlight of your most engaged audience members, including your top commenters</small>
+    
+    <div class="strip">
+      <div class="card person" style="padding: 16px; flex: 0 0 46%;">
+        <span class="dot lg" style="background: #3f4a99;">T</span>
+        <p style="margin: 8px 0 2px 0; font-weight: 500;">Theo_sample</p>
+        <small style="color: var(--muted);">@theo_sample</small>
+        <div class="meta" style="justify-content: center; margin-top: 8px; color: var(--muted);">
+          <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v14H8l-5 3zM7 8h10M7 11h10M7 14h6"/></svg>100+
+        </div>
+      </div>
+      
+      <div class="card person" style="padding: 16px; flex: 0 0 46%;">
+        <span class="dot lg" style="background: #27ae60;">M</span>
+        <p style="margin: 8px 0 2px 0; font-weight: 500;">Mari_sample</p>
+        <small style="color: var(--muted);">@mari_sample</small>
+        <div class="meta" style="justify-content: center; margin-top: 8px; color: var(--muted);">
+          <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v14H8l-5 3zM7 8h10M7 11h10M7 14h6"/></svg>85
+        </div>
+      </div>
+
+      <div class="card person" style="padding: 16px; flex: 0 0 46%;">
+        <span class="dot lg" style="background: #c0392b;">K</span>
+        <p style="margin: 8px 0 2px 0; font-weight: 500;">Kiran_sample</p>
+        <small style="color: var(--muted);">@kiran_sample</small>
+        <div class="meta" style="justify-content: center; margin-top: 8px; color: var(--muted);">
+          <svg class="stat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v14H8l-5 3zM7 8h10M7 11h10M7 14h6"/></svg>61
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav>
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="10" rx="1.5" />
+          <rect x="14" y="3" width="7" height="6" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+        </g>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="content.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/><path d="M12 7l5 3-5 3z" fill="currentColor"/></g></svg>
+      <span>Content</span>
+    </a>
+    <a href="analytics.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M12 7v10M16 14v3"/></g></svg>
+      <span>Analytics</span>
+    </a>
+    <a href="community.html" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M7 19v-1a5 5 0 0 1 10 0v1z"/><circle cx="4.5" cy="10" r="2"/><circle cx="19.5" cy="10" r="2"/><path d="M1 18v-1a3.500 3.500 0 0 1 4.500-3.300M23 18v-1a3.500 3.500 0 0 0-4.500-3.300"/></g></svg>
+      <span>Community</span>
+    </a>
+    <a href="earn.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 8.500c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .9-3 2.300 0 3.200 6 1.800 6 5.200 0 1.500-1.300 2.500-3 2.500-1.500 0-2.700-.7-3.100-1.800M12 5v2M12 17v2"/></g></svg>
+      <span>Earn</span>
+    </a>
+  </nav>
+
+  <script src="data.js"></script>
+  <script>
+  function paintCommunity() {
+    const data = getChannel();
+    if (!data) return;
+
+    // Data Load
+    const totalComments = (data.videos || []).reduce((s, v) => s + (+v.comments || 0), 0);
+    const cComments = document.getElementById('c-comments');
+    const cSubs = document.getElementById('c-subs');
+    
+    if (cComments) cComments.textContent = fmt(totalComments, true);
+    if (cSubs) cSubs.textContent = fmt(data.subs, true);
+
+    // Top Right Profile Photo Load
+    const headerAvatar = document.getElementById("headerAvatar");
+    if (headerAvatar && data.thumb) {
+      headerAvatar.style.backgroundImage = `url("${data.thumb}")`;
+      headerAvatar.style.backgroundSize = "cover";
+      headerAvatar.style.backgroundPosition = "center";
+    }
+  }
+
+  paintCommunity();
+  window.addEventListener("channelupdated", paintCommunity);
+  </script>
+</body>
+</html>

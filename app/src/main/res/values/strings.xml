@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Creator Studio</string>
+    <string name="studio_brand">Studio</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_content">Content</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_community">Community</string>
+    <string name="nav_earn">Earn</string>
+    <string name="cd_edit_mode">Toggle edit mode</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_theme_toggle">Toggle light or dark theme</string>
+    <string name="cd_channel_viewer">Open channel viewer</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="total_subscribers">Total subscribers</string>
+    <string name="channel_analytics">Channel analytics</string>
+    <string name="last_28_days">Last 28 days</string>
+    <string name="latest_published_content">Latest published content</string>
+    <string name="channel_viewer_title">Channel Viewer</string>
+    <string name="channel_viewer_subtitle">Public YouTube data. Not signed into an account.</string>
+    <string name="channel_search_hint">Channel link, @handle or name</string>
+    <string name="load_button">Load</string>
+    <string name="earnings_progress">Earnings progress</string>
+    <string name="earnings_threshold">Reach $100.00 to unlock next payment</string>
+    <string name="ways_earning">Ways you\'re earning</string>
+    <string name="creator_resources">Creator resources &amp; tools</string>
+    <string name="community_spotlight">Community spotlight</string>
+    <string name="edit_mode_banner">Edit Mode Active — Tap metrics or drag charts</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Creator Studio",
+  "description": "Creator analytics, content manager, community engagement, and public channel viewer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

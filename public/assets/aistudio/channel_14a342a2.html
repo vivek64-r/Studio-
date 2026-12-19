@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel Viewer</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<main>
+  <a href="index.html" style="color:inherit">← Back</a>
+  <h1 class="title">Channel Viewer</h1>
+  <small>Public YouTube data. This is not your account.</small>
+  <form class="find"><input id="q" placeholder="Channel link, @handle or name" required><button>Load</button></form>
+  <div id="actions" class="chips"></div>
+  <div id="out"></div>
+</main>
+<script src="data.js"></script>
+<script>
+const KEY = "AIzaSyAuXr8fZ65txXywKDM1srPYy-m5VsywLes";
+const out = document.getElementById("out");
+const actions = document.getElementById("actions");
+let current = null;
+
+async function api(path, params) {
+  const r = await fetch("https://www.googleapis.com/youtube/v3/" + path + "?" + new URLSearchParams({ ...params, key: KEY }));
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error.message);
+  return d;
+}
+
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+
+const secs = d => { const m = (d || "").match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
+
+function render(data) {
+  current = data;
+  saveChannel(data); // persist to shared store
+  out.textContent = "";
+  add(out, "img").src = data.thumb;
+  add(out, "h2", data.title);
+  add(out, "p", (data.hidden ? "Hidden" : fmt(data.subs)) + " subscribers");
+  add(out, "p", fmt(data.views) + " total views");
+
+  const bar = add(out, "div", "", "chips");
+  const box = add(out, "div");
+  const byViews = rankByViews(data);
+  const sets = [["Latest 6", newestVideos(data, 6)], ["All (" + data.videos.length + ")", data.videos], ["Top 10", byViews.slice(0, 10)]];
+
+  const show = list => {
+    box.textContent = "";
+    for (const v of list) {
+      const card = add(box, "div", "", "card gap");
+      const a = add(card, "a");
+      a.href = "https://www.youtube.com/watch?v=" + v.id;
+      add(a, "img").src = v.thumb;
+      add(a, "p", v.title);
+      add(card, "small", v.secs <= 180 ? "Short (3 min tak)" : "Long video");
+      const det = add(card, "details");
+      add(det, "summary", "Views " + fmt(v.views) + "   Likes " + fmt(v.likes) + "   Comments " + fmt(v.comments));
+      const row = (k, val) => { const p = add(det, "p", "", "row"); add(p, "span", k); add(p, "span", val); };
+      row("Ranking by views", (byViews.indexOf(v) + 1) + " of " + data.videos.length);
+      row("Published", new Date(v.date).toLocaleDateString("en-IN"));
+    }
+  };
+  sets.forEach(([name, list], i) => {
+    const btn = add(bar, "button", name, i ? "" : "on");
+    btn.onclick = () => { bar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === btn)); show(list); };
+  });
+  show(sets[0][1]);
+}
+
+function buttons() {
+  actions.textContent = "";
+  const saved = getChannel();
+  if (current) {
+    const s = add(actions, "button", saved ? "Update saved" : "Save");
+    s.onclick = () => { saveChannel(current); buttons(); };
+  }
+  if (saved) {
+    const d = add(actions, "button", "Delete saved data");
+    d.onclick = () => { clearChannel(); current = null; out.textContent = "Saved data delete ho gaya."; buttons(); };
+  }
+}
+
+const existing = getChannel();
+if (existing) render(existing);
+buttons();
+
+document.querySelector("form").onsubmit = async e => {
+  e.preventDefault();
+  out.textContent = "Loading...";
+  try {
+    const q = document.getElementById("q").value.trim();
+    const id = q.match(/UC[\w-]{22}/);
+    const handle = q.match(/@[^/?\s]+/);
+    let params;
+    if (id) params = { id: id[0] };
+    else if (handle) params = { forHandle: handle[0] };
+    else {
+      const f = (await api("search", { part: "snippet", type: "channel", q, maxResults: 1 })).items;
+      if (!f.length) throw new Error("Channel nahi mila");
+      params = { id: f[0].id.channelId };
+    }
+    const ch = (await api("channels", { part: "snippet,statistics,contentDetails", ...params })).items[0];
+    if (!ch) throw new Error("Channel nahi mila");
+
+    let ids = [], pageToken = "";
+    do {
+      const d = await api("playlistItems", { part: "contentDetails", playlistId: ch.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken });
+      ids.push(...d.items.map(v => v.contentDetails.videoId));
+      pageToken = d.nextPageToken || "";
+      out.textContent = "Loading... " + ids.length + " videos";
+    } while (pageToken);
+
+    const videos = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      const items = (await api("videos", { part: "snippet,statistics,contentDetails", id: ids.slice(i, i + 50).join(",") })).items;
+      for (const v of items) videos.push({ id: v.id, title: v.snippet.title, thumb: v.snippet.thumbnails.medium.url, date: v.snippet.publishedAt, secs: secs(v.contentDetails.duration), views: +v.statistics.viewCount || 0, likes: v.statistics.likeCount, comments: v.statistics.commentCount });
+    }
+    const s = ch.statistics;
+    render({ title: ch.snippet.title, thumb: ch.snippet.thumbnails.medium.url, hidden: s.hiddenSubscriberCount, subs: s.subscriberCount, views: s.viewCount, videos });
+    buttons();
+  } catch (err) {
+    out.textContent = "Error: " + err.message;
+  }
+};
+</script>
+</body>
+</html>
